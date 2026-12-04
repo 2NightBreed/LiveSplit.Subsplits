@@ -287,7 +287,7 @@ public partial class SplitsSettings : UserControl
         ColumnsList.Add(new ColumnSettings(CurrentState, "+/-", ColumnsList) { Data = new ColumnData("+/-", ColumnType.Delta, "Current Comparison", "Current Timing Method") });
         ColumnsList.Add(new ColumnSettings(CurrentState, "Time", ColumnsList) { Data = new ColumnData("Time", ColumnType.SplitTime, "Current Comparison", "Current Timing Method") });
 
-        startingColumnSettingHeight = ColumnsList[0].Height;
+        startingColumnSettingHeight = ColumnsList[0].Height + ColumnsList[0].Margin.Vertical;
     }
 
     private void chkColumnLabels_CheckedChanged(object sender, EventArgs e)
