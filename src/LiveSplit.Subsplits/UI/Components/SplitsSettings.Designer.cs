@@ -740,6 +740,7 @@
             this.trkSize.TabIndex = 12;
             this.trkSize.TickStyle = System.Windows.Forms.TickStyle.None;
             this.trkSize.Value = 80;
+            this.trkSize.ValueChanged += new System.EventHandler(this.trkSize_ValueChanged);
             // 
             // label11
             // 
