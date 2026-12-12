@@ -170,6 +170,7 @@ public partial class SplitsSettings : UserControl
         trkSize.ValueChanged += trkSize_ValueChanged;
         ScaledSplitHeight = 60;
         IconSize = 24f;
+        trkIconSize.ValueChanged += trkIconSize_ValueChanged;
         BeforeNamesColor = Color.FromArgb(255, 255, 255);
         CurrentNamesColor = Color.FromArgb(255, 255, 255);
         AfterNamesColor = Color.FromArgb(255, 255, 255);
@@ -992,5 +993,10 @@ public partial class SplitsSettings : UserControl
         {
             lblSplitSize.Text = $"{T("Split Height:")} {trkSize.Value}";
         }
+    }
+    
+    private void trkIconSize_ValueChanged(object sender, EventArgs e)
+    {
+        label5.Text = $"{T("Size:")} {trkIconSize.Value}";
     }
 }
