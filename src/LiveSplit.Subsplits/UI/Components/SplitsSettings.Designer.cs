@@ -46,6 +46,7 @@
             this.chkIsBehindCurrentSplit = new System.Windows.Forms.CheckBox();
             this.chkIsBehindHighlightSplit = new System.Windows.Forms.CheckBox();
             this.lblGrayscaleIcons = new System.Windows.Forms.Label();
+            this.chkAutosizeIcons = new System.Windows.Forms.CheckBox();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel5 = new System.Windows.Forms.TableLayoutPanel();
             this.groupBox5 = new System.Windows.Forms.GroupBox();
@@ -254,11 +255,11 @@
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 713F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 195F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 110F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 139F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 187F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 215F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 54F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(445, 1703);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(445, 1732);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
             // cmbGradientType
@@ -377,7 +378,7 @@
             this.groupBox3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.groupBox3.Location = new System.Drawing.Point(3, 1143);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(439, 104);
+            this.groupBox3.Size = new System.Drawing.Size(439, 133);
             this.groupBox3.TabIndex = 18;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Icons";
@@ -390,20 +391,22 @@
             this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tableLayoutPanel4.Controls.Add(this.chkIndentBlankIcons, 2, 0);
             this.tableLayoutPanel4.Controls.Add(this.chkDisplayIcons, 0, 0);
-            this.tableLayoutPanel4.Controls.Add(this.label5, 0, 2);
-            this.tableLayoutPanel4.Controls.Add(this.trkIconSize, 1, 2);
+            this.tableLayoutPanel4.Controls.Add(this.label5, 0, 3);
+            this.tableLayoutPanel4.Controls.Add(this.trkIconSize, 1, 3);
             this.tableLayoutPanel4.Controls.Add(this.chkIconShadows, 1, 0);
             this.tableLayoutPanel4.Controls.Add(this.chkIsBehindCurrentSplit, 1, 1);
             this.tableLayoutPanel4.Controls.Add(this.chkIsBehindHighlightSplit, 2, 1);
             this.tableLayoutPanel4.Controls.Add(this.lblGrayscaleIcons, 0, 1);
+            this.tableLayoutPanel4.Controls.Add(this.chkAutosizeIcons, 0, 2);
             this.tableLayoutPanel4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel4.Location = new System.Drawing.Point(3, 16);
             this.tableLayoutPanel4.Name = "tableLayoutPanel4";
-            this.tableLayoutPanel4.RowCount = 3;
+            this.tableLayoutPanel4.RowCount = 4;
             this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
             this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
             this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
-            this.tableLayoutPanel4.Size = new System.Drawing.Size(433, 85);
+            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
+            this.tableLayoutPanel4.Size = new System.Drawing.Size(433, 114);
             this.tableLayoutPanel4.TabIndex = 0;
             // 
             // chkIndentBlankIcons
@@ -438,7 +441,7 @@
             // 
             this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(3, 66);
+            this.label5.Location = new System.Drawing.Point(3, 95);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(138, 13);
             this.label5.TabIndex = 23;
@@ -448,7 +451,7 @@
             // 
             this.tableLayoutPanel4.SetColumnSpan(this.trkIconSize, 2);
             this.trkIconSize.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.trkIconSize.Location = new System.Drawing.Point(147, 61);
+            this.trkIconSize.Location = new System.Drawing.Point(147, 90);
             this.trkIconSize.Maximum = 80;
             this.trkIconSize.Minimum = 10;
             this.trkIconSize.Name = "trkIconSize";
@@ -504,12 +507,25 @@
             this.lblGrayscaleIcons.TabIndex = 27;
             this.lblGrayscaleIcons.Text = "Grayscale Icons Before:";
             // 
+            // chkAutosizeIcons
+            // 
+            this.chkAutosizeIcons.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkAutosizeIcons.AutoSize = true;
+            this.chkAutosizeIcons.Location = new System.Drawing.Point(7, 64);
+            this.chkAutosizeIcons.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
+            this.chkAutosizeIcons.Name = "chkAutosizeIcons";
+            this.chkAutosizeIcons.Size = new System.Drawing.Size(134, 17);
+            this.chkAutosizeIcons.TabIndex = 28;
+            this.chkAutosizeIcons.Text = "Autosize Icons";
+            this.chkAutosizeIcons.UseVisualStyleBackColor = true;
+            this.chkAutosizeIcons.CheckedChanged += new System.EventHandler(this.chkAutosizeIcons_CheckedChanged);
+            // 
             // groupBox4
             // 
             this.tableLayoutPanel1.SetColumnSpan(this.groupBox4, 4);
             this.groupBox4.Controls.Add(this.tableLayoutPanel5);
             this.groupBox4.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.groupBox4.Location = new System.Drawing.Point(3, 1440);
+            this.groupBox4.Location = new System.Drawing.Point(3, 1469);
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.Size = new System.Drawing.Size(439, 209);
             this.groupBox4.TabIndex = 20;
@@ -800,7 +816,7 @@
             this.tableLayoutPanel1.SetColumnSpan(this.groupBox6, 4);
             this.groupBox6.Controls.Add(this.tableLayoutPanel7);
             this.groupBox6.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.groupBox6.Location = new System.Drawing.Point(3, 1253);
+            this.groupBox6.Location = new System.Drawing.Point(3, 1282);
             this.groupBox6.Name = "groupBox6";
             this.groupBox6.Size = new System.Drawing.Size(439, 181);
             this.groupBox6.TabIndex = 19;
@@ -1913,7 +1929,7 @@
             this.tableLayoutPanel1.SetColumnSpan(this.groupColumns, 4);
             this.groupColumns.Controls.Add(this.tableColumns);
             this.groupColumns.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.groupColumns.Location = new System.Drawing.Point(3, 1655);
+            this.groupColumns.Location = new System.Drawing.Point(3, 1684);
             this.groupColumns.Name = "groupColumns";
             this.groupColumns.Size = new System.Drawing.Size(439, 48);
             this.groupColumns.TabIndex = 28;
@@ -2146,7 +2162,7 @@
             this.Controls.Add(this.tableLayoutPanel1);
             this.Name = "SplitsSettings";
             this.Padding = new System.Windows.Forms.Padding(7);
-            this.Size = new System.Drawing.Size(459, 1717);
+            this.Size = new System.Drawing.Size(459, 1746);
             this.Load += new System.EventHandler(this.SplitsSettings_Load);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
@@ -2348,5 +2364,6 @@
         private System.Windows.Forms.CheckBox chkIsBehindHighlightSplit;
         private System.Windows.Forms.Label lblGrayscaleIcons;
         private System.Windows.Forms.CheckBox chkLastSubSplitIcons;
+        private System.Windows.Forms.CheckBox chkAutosizeIcons;
     }
 }

@@ -54,8 +54,10 @@ public class SplitComponent : IComponent
     protected ITimeFormatter HeaderTimesFormatter { get; set; }
     protected ITimeFormatter SectionTimerFormatter { get; set; }
 
-    protected int IconWidth => DisplayIcon ? (int)(Settings.IconSize + 7.5f) : 0;
-    private float GetIconSize(float height) => Math.Min(Settings.IconSize, height);
+    private float twoRowBaseHeight = 25f;
+    private float AutosizedIconSize => Settings.SplitHeight + (Settings.Display2Rows ? twoRowBaseHeight : 25f);
+    protected int IconWidth => DisplayIcon ? (int)((Settings.AutosizeIcons ? AutosizedIconSize : Settings.IconSize) + 7.5f) : 0;
+    private float GetIconSize(float height) => Math.Min(Settings.AutosizeIcons ? AutosizedIconSize : Settings.IconSize, height);
     private int GetIconWidth(float height) => DisplayIcon ? (int)(GetIconSize(height) + 7.5f) : 0;
 
     public bool DisplayIcon { get; set; }
@@ -569,7 +571,8 @@ public class SplitComponent : IComponent
     {
         if (Settings.Display2Rows)
         {
-            VerticalHeight = Settings.SplitHeight + (0.85f * (g.MeasureString("A", state.LayoutSettings.TimesFont).Height + g.MeasureString("A", state.LayoutSettings.TextFont).Height));
+            twoRowBaseHeight = 0.85f * (g.MeasureString("A", state.LayoutSettings.TimesFont).Height + g.MeasureString("A", state.LayoutSettings.TextFont).Height);
+            VerticalHeight = Settings.SplitHeight + twoRowBaseHeight;
             if (Header)
             {
                 DrawHeader(g, state, width, VerticalHeight, LayoutMode.Horizontal, clipRegion);
@@ -596,6 +599,7 @@ public class SplitComponent : IComponent
     public void DrawHorizontal(Graphics g, LiveSplitState state, float height, Region clipRegion)
     {
         MinimumHeight = 0.85f * (g.MeasureString("A", state.LayoutSettings.TimesFont).Height + g.MeasureString("A", state.LayoutSettings.TextFont).Height);
+        twoRowBaseHeight = MinimumHeight;
         if (Header)
         {
             DrawHeader(g, state, HorizontalWidth, height, LayoutMode.Horizontal, clipRegion);

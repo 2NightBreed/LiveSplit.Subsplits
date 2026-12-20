@@ -65,6 +65,7 @@ public partial class SplitsSettings : UserControl
     public bool IndentBlankIcons { get; set; }
     public bool IsBehindCurrentSplit { get; set; }
     public bool IsBehindHighlightSplit { get; set; }
+    public bool AutosizeIcons { get; set; }
     public bool ShowThinSeparators { get; set; }
     public bool AlwaysShowLastSplit { get; set; }
     public bool LockLastSplit { get; set; }
@@ -197,6 +198,7 @@ public partial class SplitsSettings : UserControl
         IndentBlankIcons = true;
         IsBehindCurrentSplit = false;
         IsBehindHighlightSplit = false;
+        AutosizeIcons = false;
         IndentSubsplits = true;
         HideSubsplits = false;
         ShowSubsplits = false;
@@ -252,6 +254,7 @@ public partial class SplitsSettings : UserControl
         chkIndentSubsplits.DataBindings.Add("Checked", this, "IndentSubsplits", false, DataSourceUpdateMode.OnPropertyChanged);
         chkIsBehindCurrentSplit.DataBindings.Add("Checked", this, "IsBehindCurrentSplit", false, DataSourceUpdateMode.OnPropertyChanged);
         chkIsBehindHighlightSplit.DataBindings.Add("Checked", this, "IsBehindHighlightSplit", false, DataSourceUpdateMode.OnPropertyChanged);
+        chkAutosizeIcons.DataBindings.Add("Checked", this, "AutosizeIcons", false, DataSourceUpdateMode.OnPropertyChanged);
         chkCurrentSectionOnly.DataBindings.Add("Checked", this, "CurrentSectionOnly", false, DataSourceUpdateMode.OnPropertyChanged);
         chkOverrideSubsplitColor.DataBindings.Add("Checked", this, "OverrideSubsplitColor", false, DataSourceUpdateMode.OnPropertyChanged);
         cmbSubsplitGradient.DataBindings.Add("SelectedItem", this, "SubsplitGradientString", false, DataSourceUpdateMode.OnPropertyChanged);
@@ -299,7 +302,8 @@ public partial class SplitsSettings : UserControl
 
     private void chkDisplayIcons_CheckedChanged(object sender, EventArgs e)
     {
-        trkIconSize.Enabled = label5.Enabled = chkIconShadows.Enabled = chkIsBehindCurrentSplit.Enabled = chkIsBehindHighlightSplit.Enabled = chkDisplayIcons.Checked;
+        chkIconShadows.Enabled = chkIsBehindCurrentSplit.Enabled = chkIsBehindHighlightSplit.Enabled = chkAutosizeIcons.Enabled = chkDisplayIcons.Checked;
+        trkIconSize.Enabled = label5.Enabled = chkDisplayIcons.Checked && !chkAutosizeIcons.Checked;
     }
 
     private void chkIndentBlankIcons_CheckedChanged(object sender, EventArgs e)
@@ -545,6 +549,7 @@ public partial class SplitsSettings : UserControl
         IndentBlankIcons = SettingsHelper.ParseBool(element["IndentBlankIcons"], true);
         IsBehindCurrentSplit = SettingsHelper.ParseBool(element["IsBehindCurrentSplit"], false);
         IsBehindHighlightSplit = SettingsHelper.ParseBool(element["IsBehindHighlightSplit"], false);
+        AutosizeIcons = SettingsHelper.ParseBool(element["AutosizeIcons"], false);
         IndentSubsplits = SettingsHelper.ParseBool(element["IndentSubsplits"], true);
         HideSubsplits = SettingsHelper.ParseBool(element["HideSubsplits"], false);
         ShowSubsplits = SettingsHelper.ParseBool(element["ShowSubsplits"], false);
@@ -699,6 +704,7 @@ public partial class SplitsSettings : UserControl
         SettingsHelper.CreateSetting(document, parent, "IndentSubsplits", IndentSubsplits) ^
         SettingsHelper.CreateSetting(document, parent, "IsBehindCurrentSplit", IsBehindCurrentSplit) ^
         SettingsHelper.CreateSetting(document, parent, "IsBehindHighlightSplit", IsBehindHighlightSplit) ^
+        SettingsHelper.CreateSetting(document, parent, "AutosizeIcons", AutosizeIcons) ^
         SettingsHelper.CreateSetting(document, parent, "HideSubsplits", HideSubsplits) ^
         SettingsHelper.CreateSetting(document, parent, "ShowSubsplits", ShowSubsplits) ^
         SettingsHelper.CreateSetting(document, parent, "CurrentSectionOnly", CurrentSectionOnly) ^
@@ -998,5 +1004,10 @@ public partial class SplitsSettings : UserControl
     private void trkIconSize_ValueChanged(object sender, EventArgs e)
     {
         label5.Text = $"{T("Size:")} {trkIconSize.Value}";
+    }
+
+    private void chkAutosizeIcons_CheckedChanged(object sender, EventArgs e)
+    {
+        label5.Enabled = trkIconSize.Enabled = chkDisplayIcons.Checked && !chkAutosizeIcons.Checked;
     }
 }
